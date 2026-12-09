@@ -90,7 +90,7 @@ export default function RecipeCard({ recipe }) {
 
           <h4>Ingredients:</h4>
 
-          <p>{recipe.ingredients}</p>
+          <p>{recipe.ingredients.split("\n").join(", ")}</p>
 
           {recipe.source_url && (
             <a href={recipe.source_url} target="_blank" rel="noopener noreferrer"> View Full Recipe </a>
