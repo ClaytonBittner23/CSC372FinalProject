@@ -88,12 +88,12 @@ export default function RecipeCard({ recipe }) {
         <>
           <h3>{recipe.title}</h3>
 
-          <h4>Ingredients</h4>
+          <h4>Ingredients:</h4>
 
           <p>{recipe.ingredients}</p>
 
           {recipe.source_url && (
-            <a href={recipe.source_url} target="_blank" rel="noopener noreferrer"> View Original Recipe </a>
+            <a href={recipe.source_url} target="_blank" rel="noopener noreferrer"> View Full Recipe </a>
           )}
 
           <div className="recipe-actions">

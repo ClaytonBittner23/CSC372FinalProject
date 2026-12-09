@@ -62,13 +62,13 @@ export default function RecipeForm() {
       {/*This form will ask for a title, ingredents, and a link to the full recipe, and then spit out any message if there is one at the bottom*/}
       <form className="recipe-form" onSubmit={handleSubmit}>
 
-        <label htmlFor="recipe-name">Recipe Name</label>
+        <label htmlFor="recipe-name">Recipe Name:</label>
         <input type="text" id="recipe-name" name="title" placeholder="Enter recipe name" required/>
 
-        <label htmlFor="ingredients">Ingredients</label>
+        <label htmlFor="ingredients">Ingredients:</label>
         <textarea id="ingredients" name="ingredients" placeholder="Enter each ingredient on a new line" rows="8" required/>
 
-        <label htmlFor="recipe-link">Link to full Recipe</label>
+        <label htmlFor="recipe-link">Link to Full Recipe:</label>
         <input type="url" id="recipe-link" name="source_url" placeholder="https://youtube.com"/>
 
         <button type="submit">Add</button>
