@@ -52,6 +52,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
     Note: This app uses the dummyJSON api to get the quotes in the nav bar, using the endpoint "https://dummyjson.com/quotes/random" The documation for the DummyJSON api can be found on their webpage.
 
 ### Active Deployed URL
+    https://claytoncommunalcookbook.onrender.com
 
 ### Reflection
     ## Design Choices
@@ -76,4 +77,3 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
         And lastly, I would like to somehow link a actual food related API to this, I was using random quotes to make it simple to do so I could worry about making my own api and database work, but the quotes are kinda basic. I would keep them, but I would not mind adding some way else. Maybe somehow automatically grabbing the recipe title and searching a database for a image, then using that on the cards without the user having to provide a image? That would be cool. Alot of hoops to jump through to make sure it works and the images are free to use.
 
-        
