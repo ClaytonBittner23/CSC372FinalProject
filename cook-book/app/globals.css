@@ -164,7 +164,7 @@ h4,
 /* Adding Recipe Sidebar Form Styles */
 .add-recipe-section {
   padding: 30px;
-  background-color: white;
+  background-color: lightgray;
   border-left: 2px solid #ddd;
   text-align: center;
 }
