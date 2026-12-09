@@ -6,7 +6,7 @@
 
 body {
   font-family: "Trebuchet MS", Arial, sans-serif;
-  background-color: #f5f5f5;
+  background-color: #faf9f6;
   color: #333;
 }
 
@@ -113,7 +113,7 @@ h4,
 
 .recipe-card {
   width: 100%;
-  background-color: lightgray;
+  background-color: #FFFFFF;
   border: 1px solid #ddd;
   border-radius: 10px;
   padding: 16px 20px;
@@ -164,7 +164,7 @@ h4,
 /* Adding Recipe Sidebar Form Styles */
 .add-recipe-section {
   padding: 30px;
-  background-color: lightgray;
+  background-color: #f5f2eb;
   border-left: 2px solid #ddd;
   text-align: center;
 }
