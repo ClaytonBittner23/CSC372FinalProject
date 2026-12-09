@@ -1,6 +1,16 @@
 import pool from "@/lib/database";
+import { auth } from "@/auth/auth-config";
 
 export async function PUT(request, { params }) {
+
+    const session = await auth();
+
+if (!session?.user) {
+  return Response.json(
+    { error: "You must be signed in to edit recipes." },
+    { status: 401 }
+  );
+}
   try {
     const { id } = await params;
     const body = await request.json();
@@ -45,6 +55,14 @@ export async function PUT(request, { params }) {
 //DELETE
 
 export async function DELETE(request, { params }) {
+    const session = await auth();
+
+if (!session?.user) {
+  return Response.json(
+    { error: "You must be signed in to delete recipes." },
+    { status: 401 }
+  );
+}
   try {
     const { id } = await params;
 

@@ -1,6 +1,8 @@
-import pool from "@/lib/database";
 
-//GETTING
+import pool from "@/lib/database";
+import { auth } from "@/auth/auth-config";
+
+// GETTING
 export async function GET() {
   try {
     const result = await pool.query(
@@ -20,8 +22,17 @@ export async function GET() {
 }
 
 
-//POSTING
+// POSTING
 export async function POST(request) {
+  const session = await auth();
+
+  if (!session?.user) {
+    return Response.json(
+      { error: "You must be signed in to add recipes." },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = await request.json();
 
@@ -52,4 +63,3 @@ export async function POST(request) {
     );
   }
 }
-
