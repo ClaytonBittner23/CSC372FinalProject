@@ -1,4 +1,4 @@
-
+//Model for adding user login data to a neon table from Github
 import pool from "@/lib/database";
 
 export async function upsertUser(user) {

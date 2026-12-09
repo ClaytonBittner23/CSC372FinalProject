@@ -1,94 +1,87 @@
-import pool from "@/lib/database";
 import { auth } from "@/auth/auth-config";
+import {editRecipe,removeRecipe,} from "@/controllers/recipesController";
 
+//PUT method, updating a existing recipe
 export async function PUT(request, { params }) {
+  //checks to see if you are signed in
+  const session = await auth();
 
-    const session = await auth();
+  //If you are not signed in, it stops you
+  if (!session?.user) {
+    return Response.json(
+      {error: "Sign in with Github to edit recipes."},
+      {status: 401}
+    );
+  }
 
-if (!session?.user) {
-  return Response.json(
-    { error: "You must be signed in to edit recipes." },
-    { status: 401 }
-  );
-}
   try {
-    const { id } = await params;
+    //Grabs the id and body from the database
+    const {id} = await params;
     const body = await request.json();
 
-    const { title, ingredients, source_url } = body;
+    //Use the id and body with the editRecipe function
+    const result = await editRecipe(id, body);
 
-    if (!title || !ingredients) {
+    //If there is a error
+    if (result.error) {
       return Response.json(
-        { error: "Title and ingredients are required" },
-        { status: 400 }
+        {error: result.error},
+        {status: result.status}
       );
     }
 
-    const result = await pool.query(
-      `UPDATE recipes
-       SET title = $1, ingredients = $2, source_url = $3
-       WHERE id = $4
-       RETURNING *`,
-      [title, ingredients, source_url || null, id]
-    );
+    //return the result of the updated recipe
+    return Response.json(result.recipe);
 
-    if (result.rows.length === 0) {
-      return Response.json(
-        { error: "Recipe not found" },
-        { status: 404 }
-      );
-    }
-
-    return Response.json(result.rows[0]);
-
+    //If theres a error, throw the code and spit out a message
   } catch (error) {
     console.error("Error updating recipe:", error);
 
     return Response.json(
-      { error: "Failed to update recipe" },
-      { status: 500 }
+      {error: "Issue updating recipe"},
+      {status: 500}
     );
   }
 }
 
 
-//DELETE
-
+//DELETE method, deleting a recipe from Neon
 export async function DELETE(request, { params }) {
-    const session = await auth();
+  //Checks to see if you are signed in
+  const session = await auth();
 
-if (!session?.user) {
-  return Response.json(
-    { error: "You must be signed in to delete recipes." },
-    { status: 401 }
-  );
-}
-  try {
-    const { id } = await params;
-
-    const result = await pool.query(
-      "DELETE FROM recipes WHERE id = $1 RETURNING *",
-      [id]
+  //If not, say you have to be
+  if (!session?.user) {
+    return Response.json(
+      {error: "Sign in with Github to delete recipes." },
+      {status: 401}
     );
+  }
 
-    if (result.rows.length === 0) {
+  try {
+    //Pull the id
+    const {id} = await params;
+    //Call the removeRecipe function with the ID
+    const result = await removeRecipe(id);
+
+    //If there is a issue, do this
+    if (result.error) {
       return Response.json(
-        { error: "Recipe not found" },
-        { status: 404 }
+        {error: result.error},
+        {status: result.status}
       );
     }
 
-    return Response.json({
-      message: "Recipe deleted successfully",
-      recipe: result.rows[0],
-    });
+    //If it worked, return that it worked
+    return Response.json({message: "Recipe deleted", recipe: result.recipe,});
 
+    //if theres a error, say so
   } catch (error) {
     console.error("Error deleting recipe:", error);
 
     return Response.json(
-      { error: "Failed to delete recipe" },
-      { status: 500 }
+      {error: "Failed to delete recipe"},
+      {status: 500}
     );
   }
 }

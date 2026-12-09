@@ -1,16 +1,15 @@
-
-import pool from "@/lib/database";
 import { auth } from "@/auth/auth-config";
+import {getRecipes,createRecipe,} from "@/controllers/recipesController";
 
-// GETTING
+//GETTING RECIPES
 export async function GET() {
   try {
-    const result = await pool.query(
-      "SELECT * FROM recipes ORDER BY id ASC"
-    );
+    //calls the getRecipes function from the controller to grab the recipes
+    const recipes = await getRecipes();
 
-    return Response.json(result.rows);
+    return Response.json(recipes);
 
+    //if there is a problem, do this junk
   } catch (error) {
     console.error("Error fetching recipes:", error);
 
@@ -22,10 +21,12 @@ export async function GET() {
 }
 
 
-// POSTING
+//POSTING RECIPES
 export async function POST(request) {
+  //Checks to see if you are signed in
   const session = await auth();
 
+  //if you are not signed in, it doesnt allow you to edit
   if (!session?.user) {
     return Response.json(
       { error: "You must be signed in to add recipes." },
@@ -33,27 +34,23 @@ export async function POST(request) {
     );
   }
 
+  //Otherwise try to add by using createRecipe
   try {
     const body = await request.json();
+    const result = await createRecipe(body);
 
-    const { title, ingredients, source_url } = body;
-
-    if (!title || !ingredients) {
+    //If theres a issue, do this
+    if (result.error) {
       return Response.json(
-        { error: "Title and ingredients are required" },
-        { status: 400 }
+        { error: result.error },
+        { status: result.status }
       );
     }
 
-    const result = await pool.query(
-      `INSERT INTO recipes (title, ingredients, source_url)
-       VALUES ($1, $2, $3)
-       RETURNING *`,
-      [title, ingredients, source_url || null]
-    );
+    //Return the result and the status if it worked
+    return Response.json(result.recipe, { status: result.status });
 
-    return Response.json(result.rows[0], { status: 201 });
-
+    //catch any errors here and spit out a message
   } catch (error) {
     console.error("Error adding recipe:", error);
 
