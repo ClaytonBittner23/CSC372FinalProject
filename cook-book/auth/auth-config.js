@@ -6,6 +6,7 @@ import { upsertUser } from "@/model/usersModel";
 //handlers for API requests, auth to  make sure they are signed in, and signInOut to let them do so
 export const { handlers, auth, signIn, signOut } = NextAuth({
   //tells to use GitHub as the login provider, and the id and secret are in my env file
+  trustHost: true,
   providers: [
     GitHub({
       clientId: process.env.AUTH_GITHUB_ID,
